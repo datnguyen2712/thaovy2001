@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Chúc Mừng Sinh Nhật Chị Hai! 🎉</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57, #ff9ff3);
+            background-size: 400% 400%;
+            animation: gradientShift 4s ease infinite;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        .title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-top: 20px;
+            color: white;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            text-align: center;
+            animation: bounce 2s infinite, rainbow 3s infinite;
+            line-height: 1.2;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-30px); }
+            60% { transform: translateY(-15px); }
+        }
+
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: white;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+            margin-bottom: 40px;
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .birthday-cake {
+            font-size: 8rem;
+            margin: 30px 0;
+            animation: spin 4s linear infinite, float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255,255,255,0.5));
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg) translateY(0); }
+            25% { transform: rotate(90deg) translateY(-10px); }
+            50% { transform: rotate(180deg) translateY(0); }
+            75% { transform: rotate(270deg) translateY(-10px); }
+            100% { transform: rotate(360deg) translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .surprise-button {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            background-size: 300% 300%;
+            animation: gradientShift 2s ease infinite;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            margin: 30px;
+            font-family: 'Fredoka', sans-serif;
+            white-space: nowrap;              /* ← THÊM: Ngăn text xuống dòng */
+            min-width: fit-content;           /* ← THÊM: Đảm bảo đủ chiều rộng */
+            display: inline-block;            /* ← THÊM: Kiểm soát layout */
+            text-align: center;    
+        }
+
+        @media (max-width: 480px) {
+            .surprise-button { 
+                font-size: 1.1rem; 
+                padding: 15px 25px; 
+                margin: 20px 10px;
+                min-width: 200px;                    /* ← THÊM: Chiều rộng tối thiểu */
+                max-width: calc(100vw - 40px);       /* ← THÊM: Không vượt màn hình */
+                white-space: nowrap;                 /* ← THÊM: Không xuống dòng */
+                overflow: hidden;                    /* ← THÊM: Ẩn text dư thừa */
+                text-overflow: ellipsis;             /* ← THÊM: Hiển thị ... nếu quá dài */
+            }
+        }
+
+        @media (max-width: 320px) {
+            .surprise-button { 
+                font-size: 1rem; 
+                padding: 12px 20px;
+                min-width: 180px;                    /* ← Giảm kích thước nhưng vẫn đủ rộng */
+            }
+        }
+        .surprise-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .surprise-button:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .floating-treats {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .treat {
+            position: absolute;
+            font-size: 2rem;
+            animation: floatUp 6s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff6b6b;
+            animation: confettiFall 3s linear infinite;
+        }
+
+        .confetti:nth-child(2n) { background: #4ecdc4; }
+        .confetti:nth-child(3n) { background: #45b7d1; }
+        .confetti:nth-child(4n) { background: #96ceb4; }
+        .confetti:nth-child(5n) { background: #feca57; }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .surprise-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .surprise-content {
+            background: linear-gradient(45deg, #ff9a9e, #fecfef, #fecfef, #ffecd2);
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: popIn 0.5s ease-out;
+            max-width: 90%;
+            max-height: 90vh;                 /* ← THÊM: Giới hạn chiều cao */
+            overflow-y: auto;                 /* ← THÊM: Cuộn dọc nếu nội dung dài */
+            width: 100%;  
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0) rotate(180deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .surprise-title {
+            font-size: 3rem;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            animation: wiggle 1s infinite;
+            line-height: 1.1;  
+        }
+
+        @media (max-width: 480px) {
+            .surprise-content {
+                padding: 25px 30px;          
+                max-width: 95%;                  /* ← SỬA: Tăng chiều rộng */
+                margin: 10px;                    /* ← THÊM: Margin xung quanh */
+                border-radius: 20px;             /* ← SỬA: Giảm border radius */
+            }
+            .surprise-title { 
+                font-size: 1.8rem;              /* ← SỬA: Giảm font size */
+                margin-bottom: 15px;
+                line-height: 1.1;               /* ← THÊM: Kiểm soát line height */
+            }
+            .surprise-message { 
+                font-size: 1rem;                /* ← SỬA: Giảm font size */
+                margin-bottom: 20px;
+                line-height: 1.5;               /* ← THÊM: Line height phù hợp */
+                text-align: center;               /* ← THÊM: Căn trái để dễ đọc */
+            }
+            .close-button {
+                font-size: 1rem;                /* ← SỬA: Giảm font size */
+                padding: 12px 25px;             /* ← SỬA: Giảm padding */
+                margin-top: 10px;               /* ← THÊM: Margin trên */
+            }
+        }
+
+        @media (max-height: 500px) and (orientation: landscape) {
+            .surprise-content {
+                padding: 20px;                   /* ← SỬA: Giảm padding */
+                max-height: 85vh;                /* ← THÊM: Giới hạn chiều cao */
+            }
+            .surprise-title { 
+                font-size: 1.5rem;              /* ← SỬA: Font nhỏ hơn */
+                margin-bottom: 10px;             /* ← SỬA: Giảm margin */
+            }
+            .surprise-message { 
+                font-size: 0.9rem;              /* ← SỬA: Font nhỏ hơn */
+                margin-bottom: 15px;             /* ← SỬA: Giảm margin */
+            }
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        .surprise-message {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .close-button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+        }
+
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            color: #fff;
+            font-size: 1.5rem;
+            animation: sparkle 2s linear infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .photo-frame {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+            margin: 20px 0;
+            animation: photoFloat 4s ease-in-out infinite, photoGlow 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-frame:hover img {
+            transform: scale(1.1);
+        }
+
+        @keyframes photoFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(2deg); }
+            50% { transform: translateY(-5px) rotate(0deg); }
+            75% { transform: translateY(-8px) rotate(-2deg); }
+        }
+
+        @keyframes photoGlow {
+            0%, 100% { box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 0 rgba(255,255,255,0.5); }
+            50% { box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.8); }
+        }
+
+        .photo-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+            font-weight: 500;
+        }
+        .balloon {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            animation: balloonFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes balloonFloat {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            25% { transform: translateX(-45%) translateY(-15px); }
+            50% { transform: translateX(-50%) translateY(-30px); }
+            75% { transform: translateX(-55%) translateY(-15px); }
+        }
+
+        @media (max-width: 768px) {
+            .title { font-size: 2.5rem; }
+            .subtitle { font-size: 1.2rem; }
+            .birthday-cake { font-size: 5rem; }
+            .surprise-button { font-size: 1.2rem; padding: 15px 30px; }
+            .surprise-title { font-size: 2rem; }
+            .surprise-message { font-size: 1.1rem; }
+            .photo-frame { width: 150px; height: 150px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="floating-treats" id="treatsContainer"></div>
+        <div class="sparkles" id="sparklesContainer"></div>
+        
+        <h1 class="title">🎉 CHÚC MỪNG SINH NHẬT 🎉</h1>
+        <p class="subtitle">🍒 Thi Nguyễn Thảo Vy - 24 🍒</p>
+
+        <div class="photo-frame">
+            <!-- <div class="photo-placeholder">
+                📸<br>Chèn ảnh của chị Vy<br>tại đây
+            </div> -->
+            <!-- Để chèn ảnh, thay thế div photo-placeholder bằng: -->
+            <img src="img/z6892116719517_03c8f0f62af8a4b854710cecaa62bfc4.jpg" alt="Chị Vy">
+        </div>
+        
+        <div class="birthday-cake">🎂</div>
+        
+        <button class="surprise-button" onclick="showSurprise()">
+            ✨ BẤM ĐỂ CÓ BẤT NGỜ ✨
+        </button>
+        
+        <div class="birthday-balloons">🎈🎈🎈</div>
+    </div>
+
+    <div class="surprise-modal" id="surpriseModal">
+        <div class="surprise-content">
+            <h2 class="surprise-title">🎊 CHÚC MỪNG SINH NHẬT! 🎊</h2>
+            <p class="surprise-message">
+                🌟 Chúc chị 2 Vy luôn rạng rỡ, hạnh phúc và thành công! 🌟<br>
+                🎁 Mong chị có thật nhiều niềm vui và tiếng cười! 🎁<br>
+                🌺 Tuổi mới nhiều sức khỏe và may mắn nhé! 🌺<br>
+                🎉 Chúc chị sinh nhật thật vui vẻ! 🎉
+            </p>
+            <button class="close-button" onclick="closeSurprise()">Cảm ơn bạn!</button>
+        </div>
+    </div>
+
+    <script>
+        // Tạo các món ngọt bay lên
+        function createFloatingTreat() {
+            const treats = ['🍓', '🧁', '🍰', '🎂', '🍭', '🍬', '🥧', '🍪', '🧁', '🍩'];
+            const treat = document.createElement('div');
+            treat.className = 'treat';
+            treat.innerHTML = treats[Math.floor(Math.random() * treats.length)];
+            treat.style.left = Math.random() * 100 + '%';
+            treat.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            treat.style.animationDelay = Math.random() * 2 + 's';
+            document.getElementById('treatsContainer').appendChild(treat);
+            
+            setTimeout(() => {
+                treat.remove();
+            }, 6000);
+        }
+
+        // Tạo confetti
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            confetti.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => {
+                confetti.remove();
+            }, 4000);
+        }
+
+        // Tạo sparkles
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.innerHTML = '✨';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDuration = (Math.random() * 1 + 1) + 's';
+            document.getElementById('sparklesContainer').appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 2000);
+        }
+
+        // Hiển thị bất ngờ
+        function showSurprise() {
+            document.getElementById('surpriseModal').style.display = 'flex';
+            
+            // Tạo nhiều confetti khi bấm nút
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    createConfetti();
+                }, i * 50);
+            }
+            
+            // Phát âm thanh (nếu có)
+            playBirthdaySound();
+        }
+
+        // Đóng modal bất ngờ
+        function closeSurprise() {
+            document.getElementById('surpriseModal').style.display = 'none';
+        }
+
+        // Phát âm thanh sinh nhật (giả lập)
+        function playBirthdaySound() {
+            // Tạo hiệu ứng rung lắc màn hình
+            document.body.style.animation = 'shake 0.5s ease-in-out';
+            setTimeout(() => {
+                document.body.style.animation = '';
+            }, 500);
+        }
+
+        // Tự động tạo các hiệu ứng
+        setInterval(createFloatingTreat, 800);
+        setInterval(createConfetti, 1200);
+        setInterval(createSparkle, 600);
+
+        // Thêm hiệu ứng rung lắc
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-5px); }
+                75% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Thêm hiệu ứng click vào background
+        document.addEventListener('click', function(e) {
+            if (e.target === document.body || e.target.className === 'container') {
+                const ripple = document.createElement('div');
+                ripple.style.position = 'absolute';
+                ripple.style.left = e.clientX - 25 + 'px';
+                ripple.style.top = e.clientY - 25 + 'px';
+                ripple.style.width = '50px';
+                ripple.style.height = '50px';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255,255,255,0.3)';
+                ripple.style.animation = 'ripple 0.6s ease-out';
+                ripple.style.pointerEvents = 'none';
+                document.body.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            }
+        });
+
+        // Thêm hiệu ứng ripple
+        const rippleStyle = document.createElement('style');
+        rippleStyle.textContent = `
+            @keyframes ripple {
+                0% { 
+                    transform: scale(0);
+                    opacity: 1;
+                }
+                100% { 
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(rippleStyle);
+    </script>
+</body>
+</html>
